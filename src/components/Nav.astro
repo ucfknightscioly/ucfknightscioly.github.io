@@ -1,14 +1,19 @@
 ---
-import { url, joinHref } from '../site';
+import { url, joinHref, volunteerHref } from '../site';
 const path = Astro.url.pathname;
 const links = [
   { href: url('about/'), label: 'About Us' },
   { href: url('get-involved/'), label: 'Get Involved' },
   { href: url('events/'), label: 'Events' },
-  { href: url('workshops/'), label: 'Workshops' },
 ];
+// Requests from outside UCF live under one clearly labeled menu, so students don't mistake them for sign-ups.
+const coachLinks = [
+  { href: volunteerHref(), label: 'Request volunteers', sub: 'Event supervisors, test writers and mentors for your tournament' },
+  { href: url('workshops/'), label: 'Request a workshop', sub: 'Build events, leadership and more, for your Div B or C team' },
+];
+const coachActive = coachLinks.some((l) => path.startsWith(l.href));
 ---
-<nav aria-label="Main" class="relative z-10 mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-6 py-5">
+<nav aria-label="Main" class="relative z-20 mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-6 py-5">
   <a href={url()} class="flex items-center gap-3 leading-tight no-underline">
     <img src={url('so-logo.png')} alt="" width="86" height="46" class="h-[50px] w-auto" />
     <span class="flex flex-col">
@@ -20,6 +25,50 @@ const links = [
     {links.map((l) => (
       <a href={l.href} class="no-underline hover:underline underline-offset-4" aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
     ))}
+
+    <div class="relative" data-menu>
+      <button type="button" aria-expanded="false" aria-controls="coach-menu" class={`flex cursor-pointer items-center gap-1.5 py-2 font-semibold hover:underline underline-offset-4 ${coachActive ? 'underline' : ''}`}>
+        For Coaches
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" class="transition-transform" data-caret><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" /></svg>
+      </button>
+      <div id="coach-menu" hidden class="absolute right-0 top-full z-30 w-[min(340px,calc(100vw-48px))] pt-2 max-sm:left-0 max-sm:right-auto">
+       <div class="border-2 border-ink bg-paper shadow-[6px_6px_0_#16161A]">
+        <p class="border-b-2 border-ink px-5 py-3 text-xs font-bold uppercase tracking-[.14em]">For coaches and tournament directors</p>
+        <ul>
+          {coachLinks.map((l) => (
+            <li class="border-b border-ink/20 last:border-b-0">
+              <a href={l.href} class="block px-5 py-4 no-underline transition-colors hover:bg-gold focus-visible:bg-gold">
+                <span class="font-display block text-lg font-extrabold">{l.label} →</span>
+                <span class="block text-sm font-normal leading-snug">{l.sub}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+       </div>
+      </div>
+    </div>
+
     <a class="btn border-2 border-ink bg-ink px-[22px] py-3 text-gold no-underline" href={joinHref()}>Join us</a>
   </div>
 </nav>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
+    const btn = menu.querySelector('button')!;
+    const panel = menu.querySelector<HTMLElement>('[id]')!;
+    const caret = menu.querySelector<SVGElement>('[data-caret]');
+    const set = (open: boolean) => {
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      if (caret) caret.style.transform = open ? 'rotate(180deg)' : '';
+    };
+    // Desktop: open on hover too. There a click keeps it open (hover already opened it); on touch a tap toggles.
+    const hover = window.matchMedia('(hover: hover)');
+    btn.addEventListener('click', () => set(hover.matches ? true : panel.hidden));
+    menu.addEventListener('mouseenter', () => hover.matches && set(true));
+    menu.addEventListener('mouseleave', () => hover.matches && set(false));
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) set(false); });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } });
+    menu.addEventListener('focusout', (e) => { if (!menu.contains(e.relatedTarget as Node)) set(false); });
+  });
+</script>
