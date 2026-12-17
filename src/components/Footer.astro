@@ -6,9 +6,10 @@ import { site, url, instagramUrl } from '../site';
     <div class="flex flex-wrap items-center justify-between gap-6">
       <p><span class="font-bold">{site.fullName}</span> · {site.school} · Est. {site.founded}</p>
       <div class="flex flex-wrap gap-6">
-        <a href={url('about/')}>About</a>
+        <a href={url('about/')}>About Us</a>
         <a href={url('get-involved/')}>Get Involved</a>
         <a href={url('events/')}>Events</a>
+        <a href={url('request-volunteers/')}>Request volunteers</a>
         <a href={instagramUrl} class="text-gold" rel="noopener">Instagram @{site.instagramHandle}</a>
         {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span class="ph">[CHAPTER EMAIL]</span>}
       </div>

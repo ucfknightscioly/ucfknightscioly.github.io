@@ -1,64 +1,88 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site, joinHref, volunteerHref, instagramUrl } from '../site';
+import { url, joinHref, volunteerHref } from '../site';
 const display = 'font-display font-extrabold';
 const roles = [
-  { t: 'Mentor', what: 'Coach a middle or high school team in one or two events. Help them study, build devices and run practice tests.', time: 'A few hours a week during the season.' },
-  { t: 'Test writer', what: 'Write an exam for an event you know from your coursework or your own competition days. We pair first-timers with an experienced writer.', time: 'Spread over the weeks before a tournament.' },
-  { t: 'Event supervisor', what: 'Run an event room on tournament day: proctor the test, time the build events, grade and score.', time: 'One Saturday per tournament.' },
-  { t: 'Tournament crew', what: 'Help plan a UCF invitational from the ground up: rooms, schedules, volunteers and the awards ceremony.', time: 'Ongoing, ramping up before the event.' },
+  {
+    id: 'mentor', n: '01', t: 'Mentor a team',
+    what: 'Coach a middle or high school team in one or two events. Help them study, build devices and run practice tests.',
+    time: 'A few hours a week, fall to spring', good: 'You liked an event, or your major covers one',
+  },
+  {
+    id: 'tests', n: '02', t: 'Write tests',
+    what: 'Write the exam for an event you know from your coursework or your own competition days. First-timers are paired with an experienced writer.',
+    time: 'Spread over the weeks before a tournament', good: 'You know a subject well and like making puzzles',
+  },
+  {
+    id: 'supervise', n: '03', t: 'Supervise events',
+    what: 'Run an event room on tournament day: proctor the test, time the build events, then grade and score.',
+    time: 'One Saturday per tournament', good: 'You want to try it out with no long-term commitment',
+  },
+  {
+    id: 'host', n: '04', t: 'Help host at UCF',
+    what: "Help plan a UCF invitational from the ground up: rooms, schedules, volunteers and the awards ceremony. Every chapter tournament is registered with Science Olympiad national.",
+    time: 'Ongoing, ramping up before the event', good: 'You like planning and want to see a tournament from the inside',
+  },
 ];
-const officers = ['Volunteer Coordinator', 'Social Media Chair', 'Event Supervisor Lead'];
+const officers = [
+  { t: 'Volunteer Coordinator', d: 'Matches members with tournaments and coaches who need help.' },
+  { t: 'Event Supervisor Lead', d: 'Trains new supervisors and keeps event rooms running on the day.' },
+  { t: 'Social Media Chair', d: 'Runs @knightsscioly and keeps the chapter accounts handed down.' },
+];
 ---
 <Base title="Get Involved" description="Mentor a team, write a test, supervise an event or help host a tournament at UCF.">
-  <PageHero eyebrow="Get involved" title="Pick how you want to help." lede="Every role is open to any UCF student, with or without Science Olympiad experience.">
-    <a class="btn self-start border-2 border-ink bg-ink px-9 py-[18px] text-[19px] font-bold text-gold no-underline" href={joinHref()}>Join us</a>
+  <PageHero eyebrow="Get involved" title="Four ways to help. Pick one, or all four." lede="Every role is open to any UCF student, with or without Science Olympiad experience. We'll train you before your first tournament.">
+    <nav aria-label="Roles on this page" class="flex flex-wrap gap-2 pt-2">
+      {roles.map((r) => <a href={`#${r.id}`} class="border-2 border-ink px-4 py-2 font-semibold no-underline transition-colors hover:bg-ink hover:text-gold">{r.t}</a>)}
+    </nav>
   </PageHero>
 
+  <section aria-label="Roles" class="pt-16">
+    {roles.map((r, i) => (
+      <article id={r.id} class={`row scroll-mt-6 border-t-2 border-ink ${i === roles.length - 1 ? 'border-b-2' : ''}`} data-reveal>
+        <div class="mx-auto grid max-w-[1320px] gap-x-12 gap-y-6 px-6 py-12 md:grid-cols-[180px_1fr_minmax(240px,320px)]">
+          <span aria-hidden="true" class={`outline-num ${display} text-[clamp(80px,9vw,120px)] leading-[.8]`}>{r.n}</span>
+          <div class="min-w-0">
+            <h2 class={`${display} mb-3 text-[clamp(32px,3.4vw,44px)] leading-none tracking-[-.02em]`}>{r.t}</h2>
+            <p class="max-w-[620px] text-lg leading-[1.55]">{r.what}</p>
+          </div>
+          <dl class="flex flex-col gap-4 text-base">
+            <div><dt class="text-xs font-bold uppercase tracking-[.12em]">Time</dt><dd class="font-semibold">{r.time}</dd></div>
+            <div><dt class="text-xs font-bold uppercase tracking-[.12em]">Good fit if</dt><dd class="font-semibold">{r.good}</dd></div>
+          </dl>
+        </div>
+      </article>
+    ))}
+  </section>
+
   <section class="mx-auto max-w-[1320px] px-6 py-24">
-    <h2 class={`${display} text-[clamp(36px,4vw,56px)] tracking-[-.03em]`} data-reveal>What volunteering looks like</h2>
-    <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(280px,100%),1fr))] gap-6" data-stagger>
-      {roles.map((r) => (
-        <article class="row flex flex-col gap-3 border-2 border-ink p-7">
-          <h3 class={`${display} text-3xl tracking-[-.02em]`}>{r.t}</h3>
-          <p class="text-lg leading-[1.55]">{r.what}</p>
-          <p class="mt-auto text-sm font-semibold uppercase tracking-[.08em]">{r.time}</p>
+    <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+      <h2 class={`${display} text-[clamp(36px,4vw,56px)] leading-[.95] tracking-[-.03em]`}>Want to lead?</h2>
+      <p class="max-w-[440px] text-lg">Officer roles open up each year. Members who've been active are first in line.</p>
+    </div>
+    <div class="mt-10 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-4" data-stagger>
+      {officers.map((o) => (
+        <article class="border-2 border-ink bg-gold p-6 transition-transform hover:-translate-y-1">
+          <h3 class={`${display} text-2xl tracking-[-.02em]`}>{o.t}</h3>
+          <p class="mt-2 text-base leading-[1.5]">{o.d}</p>
         </article>
       ))}
     </div>
   </section>
 
-  <section class="border-t-2 border-ink">
-    <div class="mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-12 px-6 py-24" data-reveal>
-      <h2 class={`${display} text-[clamp(36px,4vw,56px)] leading-[.95] tracking-[-.03em]`}>Want to lead?</h2>
-      <div class="flex flex-col gap-4 text-lg leading-[1.55]">
-        <p>Officer roles open up each year, including:</p>
-        <ul class="flex flex-wrap gap-3">
-          {officers.map((o) => <li class="border-2 border-ink px-4 py-2 font-semibold">{o}</li>)}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="volunteers" class="overflow-hidden py-[72px]">
-    <div class="mx-[-3%] rotate-2 bg-gold px-[3%] py-14">
-      <div class="mx-auto flex max-w-[1320px] -rotate-2 flex-wrap items-center justify-between gap-8 px-6" data-reveal>
-        <div class="flex flex-[1_1_520px] flex-col gap-3">
-          <h2 class={`${display} text-[clamp(32px,3.6vw,48px)] leading-none tracking-[-.03em]`}>Coaches and tournament directors</h2>
-          <p class="text-lg leading-normal font-medium">Need event supervisors, test writers or mentors? Tell us what you need and we'll match you with Knights who can help.</p>
-          {!site.volunteerFormUrl && !site.email && <p class="text-sm">Request form: <span class="ph">[VOLUNTEER REQUEST FORM]</span> · For now, message us on <a href={instagramUrl} rel="noopener" class="font-semibold">Instagram @{site.instagramHandle}</a></p>}
-        </div>
-        {(site.volunteerFormUrl || site.email) && <a class="btn border-2 border-ink bg-gold px-[30px] py-4 text-lg font-bold no-underline" href={volunteerHref()}>Request volunteers</a>}
-      </div>
-    </div>
-  </section>
-
-  <section id="join" class="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-10 px-6 pt-10 pb-28" data-reveal>
-    <h2 class={`${display} flex-[1_1_560px] text-[clamp(56px,8vw,130px)] leading-[.86] tracking-[-.05em]`}>Ready to be a Knight?</h2>
-    <div class="flex flex-[0_1_360px] flex-col items-start gap-[18px]">
-      <p class="text-[19px] leading-normal">Sign up and we'll tell you about the next meeting.</p>
-      <a class="btn border-2 border-ink bg-ink px-11 py-5 text-xl font-bold text-gold no-underline" href={joinHref()}>Join us</a>
+  <section class="bg-ink text-paper">
+    <div class="mx-auto grid max-w-[1320px] gap-px bg-paper/20 md:grid-cols-2">
+      <a href={joinHref()} class="group card-link flex flex-col gap-3 bg-ink p-10 no-underline md:p-14" data-reveal>
+        <span class="text-sm font-bold uppercase tracking-[.14em] text-gold">UCF students</span>
+        <span class={`${display} text-[clamp(32px,3.6vw,48px)] leading-none tracking-[-.03em]`}>Sign up in a minute <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-2">→</span></span>
+        <span class="text-lg">We'll email you about the next meeting.</span>
+      </a>
+      <a href={volunteerHref()} class="group card-link flex flex-col gap-3 bg-ink p-10 no-underline md:p-14" data-reveal>
+        <span class="text-sm font-bold uppercase tracking-[.14em] text-gold">Coaches and tournament directors</span>
+        <span class={`${display} text-[clamp(32px,3.6vw,48px)] leading-none tracking-[-.03em]`}>Request volunteers <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-2">→</span></span>
+        <span class="text-lg">Tell us your date, level and what you need.</span>
+      </a>
     </div>
   </section>
 </Base>

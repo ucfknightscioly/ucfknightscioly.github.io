@@ -24,7 +24,18 @@
 .spin { animation: spin 22s linear infinite; transform-origin: 50% 50%; }
 .track { animation: marquee 28s linear infinite; }
 
-.btn { transition: transform .2s ease, box-shadow .2s ease; }
+.btn { position: relative; display: inline-block; transition: transform .2s ease, box-shadow .2s ease; }
+/* Keep the click target steady while the button lifts on hover. */
+.btn::before { content: ''; position: absolute; inset: -6px; }
+/* A whole card or row is the link: stretch its one link over the card. */
+.card-link { position: relative; }
+.card-link .stretch::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+/* Chip-style checkboxes and radios. */
+.pick { position: relative; cursor: pointer; user-select: none; border: 2px solid var(--color-ink); padding: .6rem 1rem; font-weight: 600; transition: background-color .15s ease, color .15s ease; }
+.pick:hover { background: var(--color-placeholder); }
+.pick:has(:checked) { background: var(--color-ink); color: var(--color-gold); }
+.pick:has(:focus-visible) { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .btn:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--color-ink); }
 .btn-on-ink:hover { box-shadow: 6px 6px 0 var(--color-gold); }
 .row { transition: background-color .25s ease; }

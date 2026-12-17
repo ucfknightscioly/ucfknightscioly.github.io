@@ -9,7 +9,7 @@ export const site = {
 
   /** Outside sign-up link (e.g. KnightConnect). Empty = use the site's own interest form at /join/. */
   joinUrl: '',
-  /** Form for coaches / tournament directors who need volunteers. Empty = email the chapter. */
+  /** Outside volunteer-request form. Empty = use the site's own form at /request-volunteers/. */
   volunteerFormUrl: '',
   /** Chapter email (a shared chapter address, not a personal one). Interest-form submissions go here. */
   email: 'ucfknightscioly@gmail.com',
@@ -28,8 +28,8 @@ export function url(path = '') {
 }
 
 export const joinHref = () => site.joinUrl || url('join/');
-export const volunteerHref = () =>
-  site.volunteerFormUrl || (site.email ? `mailto:${site.email}?subject=Volunteer%20request` : url('get-involved/#volunteers'));
+export const volunteerHref = () => site.volunteerFormUrl || url('request-volunteers/');
+export const formAction = () => `https://formsubmit.co/${site.email}`;
 
 /** Science Olympiad national's Invitational Madness series (Saturdays on Instagram). */
 export const events = [

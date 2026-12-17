@@ -1,4 +1,4 @@
----
+﻿---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site, url, instagramUrl } from '../site';
@@ -8,20 +8,20 @@ const action = `https://formsubmit.co/${site.email}`;
 const thanks = new URL(url('join/?sent=1'), Astro.site).href;
 const field = 'w-full border-2 border-ink bg-white px-4 py-3 text-lg outline-none focus:border-ink focus:shadow-[4px_4px_0_#F5B700]';
 const label = 'mb-2 block font-semibold';
-const interests = ['Mentoring a middle or high school team', 'Writing tests', 'Supervising events at tournaments', 'Helping host a UCF tournament', 'Officer or leadership roles', 'Just meeting people'];
+const interests = ['Mentoring a team', 'Writing tests', 'Supervising events', 'Hosting a UCF tournament', 'Officer roles', 'Meeting people'];
 const years = ['First year', 'Second year', 'Third year', 'Fourth year', 'Fifth year or more', 'Graduate student'];
 const experience = ['I competed in middle or high school', 'I coached or volunteered before', "I'm new to Science Olympiad"];
 ---
 <Base title="Join us" description="Sign up for the Knights Science Olympiad Alumni Chapter at UCF. Open to every UCF student.">
-  <PageHero eyebrow="Interest form" title="Ready to be a Knight?" lede="Tell us a bit about yourself and we'll email you about the next meeting. Open to every UCF student. No Science Olympiad experience needed." />
+  <PageHero eyebrow="Interest form" title="Join the Knights." lede="Tell us a bit about yourself and we'll email you about the next meeting. Open to every UCF student. No Science Olympiad experience needed." />
 
-  <section class="mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-16 px-6 py-20">
-    <div id="sent" hidden class="col-span-full border-2 border-ink bg-gold p-8">
+  <section data-form-wrap class="mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-16 px-6 py-20">
+    <div data-sent hidden tabindex="-1" class="col-span-full border-2 border-ink bg-gold p-8">
       <h2 class={`${display} text-4xl tracking-[-.02em]`}>Thanks, you're on the list.</h2>
       <p class="mt-3 text-lg">We'll email your UCF address about the next meeting. In the meantime, follow <a href={instagramUrl} rel="noopener" class="font-semibold">@{site.instagramHandle}</a>.</p>
     </div>
 
-    <form id="interest" action={action} method="POST" class="flex flex-col gap-6" data-reveal>
+    <form data-formsubmit action={action} method="POST" class="flex flex-col gap-6" data-reveal>
       <input type="hidden" name="_subject" value="New interest form: Knights Science Olympiad" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_next" value={thanks} />
@@ -52,25 +52,25 @@ const experience = ['I competed in middle or high school', 'I coached or volunte
 
       <fieldset>
         <legend class={label}>Science Olympiad experience</legend>
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap gap-2">
           {experience.map((e, i) => (
-            <label class="flex items-center gap-3 text-lg"><input type="radio" name="Experience" value={e} required={i === 0} class="h-5 w-5 accent-ink" />{e}</label>
+            <label class="pick"><input type="radio" name="Experience" value={e} required={i === 0} />{e}</label>
           ))}
         </div>
       </fieldset>
 
       <fieldset>
         <legend class={label}>What sounds interesting? <span class="font-normal">(pick any)</span></legend>
-        <div class="flex flex-col gap-2">
+        <div class="flex flex-wrap gap-2">
           {interests.map((t) => (
-            <label class="flex items-center gap-3 text-lg"><input type="checkbox" name="Interests" value={t} class="h-5 w-5 accent-ink" />{t}</label>
+            <label class="pick"><input type="checkbox" name="Interests" value={t} />{t}</label>
           ))}
         </div>
       </fieldset>
 
       <div>
         <label for="events" class={label}>Events you know or want to learn <span class="font-normal">(optional)</span></label>
-        <input id="events" name="Events" placeholder="e.g. Anatomy, Bridge Building, Codebusters" class={field} />
+        <input id="events" name="Events" placeholder="e.g. Anatomy and Physiology, Codebusters" class={field} />
       </div>
 
       <div>
@@ -78,7 +78,7 @@ const experience = ['I competed in middle or high school', 'I coached or volunte
         <textarea id="notes" name="Notes" rows="3" class={field}></textarea>
       </div>
 
-      <p id="form-error" role="alert" hidden class="border-2 border-ink bg-placeholder p-4 font-semibold">That didn't go through. Please try again, or email us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+      <p data-error role="alert" hidden class="border-2 border-ink bg-placeholder p-4 font-semibold">That didn't go through. Please try again, or email us at <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
 
       <button type="submit" class="btn self-start cursor-pointer border-2 border-ink bg-ink px-11 py-5 text-xl font-bold text-gold">Send</button>
     </form>
@@ -96,30 +96,6 @@ const experience = ['I competed in middle or high school', 'I coached or volunte
   </section>
 
   <script>
-    const form = document.getElementById('interest') as HTMLFormElement | null;
-    const sent = document.getElementById('sent');
-    const err = document.getElementById('form-error');
-    const showSent = () => { if (form && sent) { form.hidden = true; sent.hidden = false; sent.scrollIntoView({ block: 'center' }); } };
-    if (new URLSearchParams(location.search).has('sent')) showSent();
-
-    form?.addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      const btn = form.querySelector('button[type=submit]') as HTMLButtonElement;
-      btn.disabled = true; btn.textContent = 'Sending…'; if (err) err.hidden = true;
-      const data = new FormData(form);
-      const picks = data.getAll('Interests');
-      data.delete('Interests');
-      data.set('Interests', picks.join(', ') || 'None picked');
-      try {
-        const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-          method: 'POST', headers: { Accept: 'application/json' }, body: data,
-        });
-        if (!res.ok) throw new Error(String(res.status));
-        showSent();
-      } catch {
-        if (err) err.hidden = false;
-        btn.disabled = false; btn.textContent = 'Send';
-      }
-    });
+    import '../scripts/formsubmit';
   </script>
 </Base>

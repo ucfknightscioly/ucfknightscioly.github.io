@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site, joinHref } from '../site';
+import { site, url } from '../site';
 const display = 'font-display font-extrabold';
 const goals = [
   ['Mentor', 'Coach middle and high school Science Olympiad teams.'],
@@ -10,8 +10,8 @@ const goals = [
   ['Belong', 'Build a community of UCF students who like science, teamwork and problem solving.'],
 ];
 ---
-<Base title="About" description="Who the Knights Science Olympiad Alumni Chapter at UCF are and what we do.">
-  <PageHero eyebrow={`About · Est. ${site.founded}`} title="A home for Science Olympiad at UCF." lede="We're a registered student organization at the University of Central Florida, recognized by Science Olympiad national as an alumni chapter in December 2026." />
+<Base title="About Us"description="Who the Knights Science Olympiad Alumni Chapter at UCF are and what we do.">
+  <PageHero eyebrow={`About us · Est. ${site.founded}`} title="A home for Science Olympiad at UCF." lede="We're a registered student organization at the University of Central Florida, recognized by Science Olympiad national as an alumni chapter in December 2026." />
 
   <section class="mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-start gap-12 px-6 py-24" data-reveal>
     <h2 class={`${display} text-[clamp(40px,5vw,72px)] leading-[.92] tracking-[-.04em]`}>What we do</h2>
@@ -30,7 +30,7 @@ const goals = [
       <h2 class={`${display} text-[clamp(40px,5vw,72px)] leading-[.92] tracking-[-.04em]`}>The “alumni” part is <span class="bg-gold px-[.12em] text-ink [box-decoration-break:clone]">optional.</span></h2>
       <div class="flex flex-col gap-5 text-xl leading-[1.55]">
         <p>Any UCF student can join. You don't need to have competed in Science Olympiad. Former competitors bring the know-how; everyone else brings fresh eyes, and we'll train you before your first tournament.</p>
-        <a class="btn btn-on-ink self-start border-2 border-gold bg-gold px-9 py-4 text-lg font-bold text-ink no-underline" href={joinHref()}>Join us</a>
+        <a class="self-start font-bold text-gold" href={url('get-involved/')}>See how you can help →</a>
       </div>
     </div>
   </section>

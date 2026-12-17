@@ -1,18 +1,18 @@
----
+﻿---
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import { site, url, joinHref, volunteerHref, events, latest } from '../site';
 
-const marquee = 'MENTOR TEAMS ✦ WRITE TESTS ✦ SUPERVISE EVENTS ✦ HOST AT UCF ✦ MENTOR TEAMS ✦ WRITE TESTS ✦ SUPERVISE EVENTS ✦ HOST AT UCF ✦';
+const marquee = 'MENTOR TEAMS âœ¦ WRITE TESTS âœ¦ SUPERVISE EVENTS âœ¦ HOST AT UCF âœ¦ MENTOR TEAMS âœ¦ WRITE TESTS âœ¦ SUPERVISE EVENTS âœ¦ HOST AT UCF âœ¦';
 const display = 'font-display font-extrabold';
 const fmt = (d: string) => {
   const dt = new Date(d + 'T12:00:00');
   return { mon: dt.toLocaleString('en-US', { month: 'short' }).toUpperCase(), day: dt.getDate() };
 };
 const ways = [
-  { n: '01', title: 'Mentor a team', body: 'Coach a middle or high school team in an event you know, or one you want to learn. Help them study, build and practice before competition day.', icon: 'network' },
-  { n: '02', title: 'Write tests. Run events.', body: 'Turn your coursework into a test that challenges top competitors, or supervise an event room at invitational, regional, state and national tournaments, in Florida and beyond.', icon: 'flask' },
-  { n: '03', title: 'Help host at UCF', body: "We're building toward a UCF invitational, then regionals and beyond. Help plan it from the ground up and see a tournament from the inside.", icon: 'sun' },
+  { n: '01', id: 'mentor', title: 'Mentor a team', body: 'Coach a middle or high school team in an event you know, or one you want to learn. Help them study, build and practice before competition day.', icon: 'network' },
+  { n: '02', id: 'tests', title: 'Write tests. Run events.', body: 'Turn your coursework into a test that challenges top competitors, or supervise an event room at invitational, regional, state and national tournaments, in Florida and beyond.', icon: 'flask' },
+  { n: '03', id: 'host', title: 'Help host at UCF', body: "We're building toward a UCF invitational, then regionals and beyond. Help plan it from the ground up and see a tournament from the inside.", icon: 'sun' },
 ];
 ---
 <Base bareNav>
@@ -23,7 +23,7 @@ const ways = [
 
     <div class="relative z-[1] mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-10 px-6 pt-10">
       <div data-hero class="flex min-w-0 flex-[1_1_560px] flex-col gap-6">
-        <p class="text-sm font-bold uppercase tracking-[.14em]">UCF · Orlando · Est. {site.founded}</p>
+        <p class="text-sm font-bold uppercase tracking-[.14em]">UCF Â· Orlando Â· Est. {site.founded}</p>
         <h1 class={`${display} max-w-[720px] text-[clamp(42px,5.4vw,72px)] leading-[.98] tracking-[-.03em]`}>Science Olympiad doesn't end at graduation.</h1>
         <p class="max-w-[540px] text-xl leading-normal font-medium">UCF students who mentor middle and high school teams, write tests and run events at tournaments across Florida. Competed before? Welcome back. Never competed? Welcome in.</p>
         <div class="flex flex-wrap items-center gap-6">
@@ -36,7 +36,7 @@ const ways = [
           <svg class="spin absolute inset-0 h-[220px] w-[220px]" viewBox="0 0 220 220" role="img" aria-label="Open to every UCF student. No experience needed.">
             <defs><path id="ring" d="M110,110 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs>
             <circle cx="110" cy="110" r="108" fill="#16161A"/>
-            <text style="font-family: 'Inter Variable', sans-serif; font-weight: 700; font-size: 14px" fill="#F5B700"><textPath href="#ring" textLength="536" lengthAdjust="spacing">OPEN TO EVERY UCF STUDENT · NO EXPERIENCE NEEDED ·</textPath></text>
+            <text style="font-family: 'Inter Variable', sans-serif; font-weight: 700; font-size: 14px" fill="#F5B700"><textPath href="#ring" textLength="536" lengthAdjust="spacing">OPEN TO EVERY UCF STUDENT Â· NO EXPERIENCE NEEDED Â·</textPath></text>
           </svg>
           <svg aria-hidden="true" viewBox="0 0 24 24" class="absolute left-20 top-20 h-[60px] w-[60px]" fill="none" stroke="#F5B700" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/></svg>
         </div>
@@ -67,11 +67,11 @@ const ways = [
 
   <!-- ABOUT -->
   <section id="about" class="mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-start gap-12 px-6 py-24" data-reveal>
-    <h2 class={`${display} text-[clamp(48px,6vw,92px)] leading-[.92] tracking-[-.04em]`}>The “alumni” part is <span class="bg-gold px-[.12em] [box-decoration-break:clone]">optional.</span></h2>
+    <h2 class={`${display} text-[clamp(48px,6vw,92px)] leading-[.92] tracking-[-.04em]`}>The â€œalumniâ€ part is <span class="bg-gold px-[.12em] [box-decoration-break:clone]">optional.</span></h2>
     <div class="flex flex-col gap-5 pt-3 text-xl leading-[1.55]">
       <p class="font-semibold">Any UCF student can join. No Science Olympiad experience needed.</p>
       <p>If you like science, teamwork and solving problems, you'll fit right in. Former competitors bring the know-how. Everyone else brings fresh eyes. We'll show you the ropes before your first tournament.</p>
-      <a href={url('about/')} class="text-[17px] font-bold">About the chapter →</a>
+      <a href={url('about/')} class="text-[17px] font-bold">About the chapter â†’</a>
     </div>
   </section>
 
@@ -79,14 +79,14 @@ const ways = [
   <section id="involved" class="border-t-2 border-ink">
     <div class="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-4 px-6 pt-14 pb-6" data-reveal>
       <h2 class={`${display} text-[clamp(36px,4vw,56px)] tracking-[-.03em]`}>Three ways in</h2>
-      <a href={url('get-involved/')} class="text-[17px] font-bold">See every role →</a>
+      <a href={url('get-involved/')} class="text-[17px] font-bold">See every role â†’</a>
     </div>
     {ways.map((w, i) => (
-      <article class={`row border-t-2 border-ink ${i === ways.length - 1 ? 'border-b-2' : ''}`} data-reveal>
+      <article class={`group row card-link border-t-2 border-ink ${i === ways.length - 1 ? 'border-b-2' : ''}`} data-reveal>
         <div class="mx-auto flex max-w-[1320px] flex-wrap items-center gap-x-12 gap-y-6 px-6 py-9">
           <span aria-hidden="true" class={`outline-num ${display} w-[180px] flex-none text-[clamp(80px,9vw,120px)] leading-[.8]`}>{w.n}</span>
           <div class="min-w-0 flex-[1_1_420px]">
-            <h3 class={`${display} mb-2.5 text-4xl tracking-[-.02em]`}>{w.title}</h3>
+            <h3 class={`${display} mb-2.5 text-4xl tracking-[-.02em]`}><a href={url(`get-involved/#${w.id}`)} class="stretch no-underline">{w.title}</a> <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-1">→</span></h3>
             <p class="max-w-[620px] text-lg leading-[1.55]">{w.body}</p>
           </div>
           {w.icon === 'network' && <svg aria-hidden="true" width="96" height="96" viewBox="0 0 48 48" fill="none" stroke="#16161A" stroke-width="1.5"><circle cx="24" cy="24" r="5"/><circle cx="8" cy="10" r="4"/><circle cx="40" cy="12" r="4"/><circle cx="12" cy="40" r="4"/><circle cx="38" cy="38" r="4"/><path d="M20 21l-9-8M28 21l9-7M21 28l-7 9M28 28l7 7"/></svg>}
@@ -105,7 +105,7 @@ const ways = [
         <p class="text-sm font-bold uppercase tracking-[.14em] text-gold">Coming up</p>
         <h2 class={`${display} text-[clamp(48px,6vw,88px)] leading-[.92] tracking-[-.04em]`}>Invitational Madness</h2>
         <p class="max-w-[460px] text-lg leading-[1.55]">Science Olympiad national's series, Saturdays on Instagram. Our own tournaments land here once they're confirmed and registered with national.</p>
-        <a href={url('events/')} class="text-[17px] font-bold text-gold">See all events →</a>
+        <a href={url('events/')} class="text-[17px] font-bold text-gold">See all events â†’</a>
       </div>
       <ul class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] content-center gap-3" data-stagger>
         {events.map((e) => {
@@ -136,11 +136,4 @@ const ways = [
     </div>
   </section>
 
-  <!-- JOIN -->
-  <section id="join" class="mx-auto flex max-w-[1320px] flex-wrap items-end justify-between gap-10 px-6 pt-[72px] pb-28" data-reveal>
-    <h2 class={`${display} flex-[1_1_640px] text-[clamp(64px,9vw,150px)] leading-[.86] tracking-[-.05em]`}>Ready to be a Knight?</h2>
-    <div class="flex flex-[0_1_360px] flex-col items-start gap-[18px]">
-      <p class="text-[19px] leading-normal">Open to every UCF student. Sign up and we'll tell you about the next meeting.</p>
-      <a class="btn border-2 border-ink bg-ink px-11 py-5 text-xl font-bold text-gold no-underline" href={joinHref()}>Join us</a>    </div>
-  </section>
 </Base>

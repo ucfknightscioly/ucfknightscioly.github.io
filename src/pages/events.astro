@@ -1,34 +1,83 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { events, joinHref, instagramUrl, site } from '../site';
+import { events, instagramUrl, volunteerHref } from '../site';
+import { catalog, season, divLabel } from '../events-catalog';
 const display = 'font-display font-extrabold';
-const long = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+const long = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric' });
+const total = catalog.reduce((n, c) => n + c.events.length, 0);
+const filters = [
+  { v: 'all', t: 'All events' },
+  { v: 'B', t: 'Division B · middle school' },
+  { v: 'C', t: 'Division C · high school' },
+];
 ---
-<Base title="Events" description="Upcoming Science Olympiad events and chapter tournaments.">
-  <PageHero eyebrow="Events" title="What's coming up." lede="National's Invitational Madness series runs Saturdays on Instagram. Chapter tournaments appear here once they're confirmed and registered with Science Olympiad national." />
+<Base title="Events" description={`Upcoming dates and the ${season} Science Olympiad events our members mentor, write tests for and supervise.`}>
+  <PageHero eyebrow="Events" title="The events, and when they happen." lede={`Upcoming dates first, then all ${total} events in the ${season} Science Olympiad season. Our members mentor, write tests for and supervise every one of them.`} />
 
-  <section class="mx-auto max-w-[1320px] px-6 py-24">
-    <h2 class={`${display} text-[clamp(36px,4vw,56px)] tracking-[-.03em]`} data-reveal>Invitational Madness</h2>
-    <ul class="mt-8" data-stagger>
+  <!-- UPCOMING -->
+  <section class="mx-auto max-w-[1320px] px-6 pt-20">
+    <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+      <h2 class={`${display} text-[clamp(36px,4vw,56px)] tracking-[-.03em]`}>Coming up</h2>
+      <p class="max-w-[480px] text-lg">Science Olympiad national's Invitational Madness, Saturdays on <a href={instagramUrl} rel="noopener" class="font-semibold">Instagram</a>. Chapter tournaments appear here once they're registered with national.</p>
+    </div>
+    <ul class="mt-8 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3" data-stagger>
       {events.map((e) => (
-        <li class="row border-t-2 border-ink last:border-b-2" data-date={e.date}>
-          <div class="flex flex-wrap items-baseline justify-between gap-4 px-2 py-6">
-            <time datetime={e.date} class={`${display} text-2xl`}>{long(e.date)}</time>
-            <span class="text-lg">{e.title} · <a href={instagramUrl} rel="noopener" class="font-semibold">on Instagram</a></span>
-          </div>
+        <li class="chip border-2 border-ink px-5 py-4" data-date={e.date}>
+          <time datetime={e.date} class={`${display} block text-2xl`}>{long(e.date)}</time>
+          <span class="text-sm font-semibold">{e.title}</span>
         </li>
       ))}
     </ul>
   </section>
 
-  <section class="bg-ink text-paper">
-    <div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-8 px-6 py-20" data-reveal>
-      <div class="flex max-w-[640px] flex-col gap-3">
-        <h2 class={`${display} text-[clamp(32px,3.6vw,48px)] leading-none tracking-[-.03em]`}>Chapter tournaments</h2>
-        <p class="text-lg leading-normal">We're working toward hosting a UCF invitational. Want to help run it? Join the chapter and you'll hear first.</p>
+  <!-- CATALOG -->
+  <section class="mx-auto max-w-[1320px] px-6 py-24">
+    <div class="flex flex-wrap items-end justify-between gap-6 border-b-2 border-ink pb-6" data-reveal>
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[.14em]">{season} season</p>
+        <h2 class={`${display} text-[clamp(36px,4vw,56px)] tracking-[-.03em]`}>Competition events</h2>
       </div>
-      <a class="btn btn-on-ink border-2 border-gold bg-gold px-9 py-4 text-lg font-bold text-ink no-underline" href={joinHref()}>Join us</a>
+      <div role="radiogroup" aria-label="Filter by division" class="flex flex-wrap gap-2">
+        {filters.map((f, i) => <label class="pick"><input type="radio" name="div-filter" value={f.v} checked={i === 0} />{f.t}</label>)}
+      </div>
+    </div>
+    <p class="mt-4 text-base">Marked <span class="font-bold">B</span> or <span class="font-bold">C</span> = only in that division. Official rules are in the <a href="https://www.soinc.org/" rel="noopener" class="font-semibold">Science Olympiad rules manual</a>; Division B rules can differ.</p>
+
+    <div class="mt-12 grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-x-10 gap-y-14">
+      {catalog.map((c) => (
+        <div data-cat data-reveal>
+          <h3 class={`${display} border-b-2 border-ink pb-3 text-2xl tracking-[-.02em]`}>{c.category}</h3>
+          <ul>
+            {c.events.map((e) => (
+              <li data-ev={e.div} class="row flex items-center justify-between gap-3 border-b border-ink/30 px-1 py-3 text-lg">
+                <span class="font-semibold">{e.name}</span>
+                {e.div !== 'BC' && <abbr title={divLabel(e.div)} class="border-2 border-ink px-2 text-sm font-bold no-underline">{e.div}</abbr>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
     </div>
   </section>
+
+  <!-- CTA -->
+  <section class="bg-ink text-paper">
+    <a href={volunteerHref()} class="group mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-6 px-6 py-16 no-underline" data-reveal>
+      <span class="flex max-w-[640px] flex-col gap-2">
+        <span class="text-sm font-bold uppercase tracking-[.14em] text-gold">Running one of these?</span>
+        <span class={`${display} text-[clamp(32px,3.6vw,48px)] leading-none tracking-[-.03em]`}>Request supervisors and test writers <span aria-hidden="true" class="inline-block text-gold transition-transform group-hover:translate-x-2">→</span></span>
+      </span>
+    </a>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLInputElement>('input[name="div-filter"]').forEach((r) =>
+      r.addEventListener('change', () => {
+        document.querySelectorAll<HTMLElement>('[data-ev]').forEach((li) => {
+          li.hidden = r.value !== 'all' && li.dataset.ev !== 'BC' && li.dataset.ev !== r.value;
+        });
+      }),
+    );
+  </script>
 </Base>
