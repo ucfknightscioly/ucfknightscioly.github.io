@@ -58,9 +58,7 @@ const officers = ['Volunteer Coordinator', 'Social Media Chair', 'Event Supervis
     <h2 class={`${display} flex-[1_1_560px] text-[clamp(56px,8vw,130px)] leading-[.86] tracking-[-.05em]`}>Ready to be a Knight?</h2>
     <div class="flex flex-[0_1_360px] flex-col items-start gap-[18px]">
       <p class="text-[19px] leading-normal">Sign up and we'll tell you about the next meeting.</p>
-      {site.joinUrl
-        ? <a class="btn border-2 border-ink bg-ink px-11 py-5 text-xl font-bold text-gold no-underline" href={site.joinUrl}>Join us</a>
-        : <p class="text-sm">Sign-up link: <span class="ph">[KNIGHTCONNECT PAGE OR INTEREST FORM]</span> · Until then, follow <a href={instagramUrl} rel="noopener" class="font-semibold">@{site.instagramHandle}</a></p>}
+      <a class="btn border-2 border-ink bg-ink px-11 py-5 text-xl font-bold text-gold no-underline" href={joinHref()}>Join us</a>
     </div>
   </section>
 </Base>
