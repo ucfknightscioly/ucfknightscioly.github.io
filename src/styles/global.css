@@ -25,6 +25,18 @@
   html { hanging-punctuation: first; }
 }
 
+/* Top-of-page entrance, pure CSS so it starts with the first paint. */
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes rise-big { from { opacity: 0; transform: translateY(30%); } }
+@keyframes swing { from { opacity: 0; transform: translateX(-12%) rotate(-3deg); } }
+@keyframes fade { from { opacity: 0; } }
+[data-hero] > * { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
+[data-hero] > :nth-child(2) { animation-delay: .1s; }
+[data-hero] > :nth-child(3) { animation-delay: .2s; }
+[data-hero] > :nth-child(n+4) { animation-delay: .3s; }
+[data-giant] { animation: rise-big 1s cubic-bezier(.22,1,.36,1) .25s both; }
+[data-slab] { animation: swing .9s cubic-bezier(.22,1,.36,1) .2s both; }
+
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .spin { animation: spin 22s linear infinite; transform-origin: 50% 50%; }
@@ -56,6 +68,7 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .spin, .track { animation: none; }
+  [data-hero] > *, [data-giant], [data-slab] { animation-name: fade; animation-duration: .6s; }
   .btn, .row, .chip { transition: none; }
   .btn:hover { transform: none; }
   /* Hover lifts and arrow nudges still change state, just without movement. */

@@ -63,44 +63,44 @@ const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at
       // Phones resize the viewport as the address bar hides; don't let that re-trigger or skip reveals.
       ScrollTrigger.config({ ignoreMobileResize: true });
 
-      if (reduce.matches) {
-        // Reduced-motion phones (iPhone "Reduce Motion", Android "Remove animations", battery saver)
-        // still get gentle fade-ins, just without anything sliding or spinning.
-        gsap.from('[data-hero] > *', { opacity: 0, duration: 0.6, stagger: 0.08 });
-        gsap.utils.toArray<HTMLElement>('[data-reveal], [data-stagger] > *').forEach((el) => {
-          gsap.from(el, { opacity: 0, duration: 0.6, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
-        });
-      } else {
+      // The top of each page (headline, subtext, KNIGHTS, the bar) animates in pure CSS (global.css),
+      // so it plays from the first paint and never depends on this script.
+      // Sections further down fade up as they scroll into view.
+      const fromState = reduce.matches ? { opacity: 0 } : { y: 24, opacity: 0 };
+      const tween = { ...fromState, duration: reduce.matches ? 0.6 : 0.5, ease: 'power2.out' };
+      gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+        gsap.from(el, { ...tween, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+      });
+      gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((group) => {
+        gsap.from(group.children, { ...tween, stagger: 0.08, scrollTrigger: { trigger: group, start: 'top 92%', once: true } });
+      });
 
-        // Hero: headline and copy rise in once on load.
-        gsap.from('[data-hero] > *', { y: 28, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 });
-        gsap.from('[data-slab]', { xPercent: -12, rotate: -6, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.2 });
-        gsap.from('[data-giant]', { yPercent: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.25 });
+      // Put an element in its final, visible state and stop animating it.
+      const show = (el: HTMLElement) => {
+        gsap.killTweensOf(el);
+        ['opacity', 'transform', 'translate', 'rotate', 'scale', 'visibility'].forEach((p) => el.style.removeProperty(p));
+      };
+      const animated = () => document.querySelectorAll<HTMLElement>('[data-reveal], [data-stagger] > *');
 
-        // Sections fade up 24px as they enter; groups stagger 80ms.
-        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
-          gsap.from(el, {
-            y: 24, opacity: 0, duration: 0.5, ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 92%', once: true },
-          });
-        });
-        gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((group) => {
-          gsap.from(group.children, {
-            y: 24, opacity: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08,
-            scrollTrigger: { trigger: group, start: 'top 92%', once: true },
-          });
-        });
-      }
-
-      // Safety net: if the browser isn't running animation frames (some in-app or power-saving browsers),
-      // drop the animations so nothing stays invisible.
+      // Safety nets, so text can never stay invisible:
+      // 1. If the browser isn't running animation frames at all, drop every animation.
       setTimeout(() => {
-        if (gsap.ticker.frame < 5) {
-          ScrollTrigger.getAll().forEach((t) => t.kill());
-          gsap.globalTimeline.clear();
-          gsap.set('[data-hero] > *, [data-reveal], [data-stagger] > *, [data-slab], [data-giant]', { clearProps: 'all' });
-        }
+        if (gsap.ticker.frame < 5) { ScrollTrigger.getAll().forEach((t) => t.kill()); animated().forEach(show); }
       }, 1500);
+      // 2. Whenever the page settles, anything on screen that is still hidden is shown.
+      const sweep = () => animated().forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0 && parseFloat(getComputedStyle(el).opacity) < 0.99 && !gsap.isTweening(el)) show(el);
+      });
+      setTimeout(sweep, 2500);
+      // 3. The CSS entrance at the top has finished by 3s; if a browser stalled it, jump it to the end.
+      setTimeout(() => {
+        document.getAnimations?.().forEach((a) => {
+          if (/^(rise|rise-big|swing|fade)$/.test((a as CSSAnimation).animationName ?? '')) a.finish();
+        });
+      }, 3000);
+      let idle: number | undefined;
+      addEventListener('scroll', () => { clearTimeout(idle); idle = window.setTimeout(sweep, 1200); }, { passive: true });
 
       // Past event dates hide themselves so the page never advertises a date that has gone by.
       const today = new Date().toISOString().slice(0, 10);
