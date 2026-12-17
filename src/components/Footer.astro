@@ -16,5 +16,12 @@ import { site, url, instagramUrl } from '../site';
       </div>
     </div>
     <p class="text-sm">{site.disclaimer || <span class="ph">[STUDENT-RUN DISCLAIMER, PER UCF OSI RULES]</span>}</p>
+    <p class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <a href={url('privacy/')}>Privacy policy</a>
+      <a href={url('terms/')}>Terms of use</a>
+      <a href={url('terms/#accessibility')}>Accessibility</a>
+      <span>No cookies, no tracking.</span>
+      <span>© {new Date().getFullYear()} {site.fullName}</span>
+    </p>
   </div>
 </footer>

@@ -1,0 +1,11 @@
+---
+// Hidden fields every form sends to Web3Forms, plus the consent note shown under the submit button.
+import { site, url } from '../site';
+interface Props { subject: string; redirect: string }
+const { subject, redirect } = Astro.props;
+---
+<input type="hidden" name="access_key" value={site.web3formsKey} />
+<input type="hidden" name="subject" value={subject} />
+<input type="hidden" name="from_name" value="Knights Science Olympiad website" />
+<input type="hidden" name="redirect" value={new URL(url(redirect), Astro.site).href} />
+<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Prose from '../components/Prose.astro';
+import { site, url } from '../site';
+const updated = 'December 17, 2026';
+---
+<Base title="Privacy policy" description="What the Knights Science Olympiad website collects, why, and what we do with it.">
+  <PageHero eyebrow="Privacy policy" title="We collect as little as we can." lede={`Last updated ${updated}.`} />
+  <Prose>
+    <p>This policy covers the {site.fullName} website. We're a registered student organization at the {site.school}, run by student volunteers. Questions go to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>The short version</h2>
+    <ul>
+      <li>No tracking, no analytics, no ads, no cookies.</li>
+      <li>We only get information you type into one of our forms.</li>
+      <li>We use it to reply to you and plan chapter activities. We never sell it, and we never share it outside the chapter's officers.</li>
+      <li>Email us and we'll delete it.</li>
+    </ul>
+
+    <h2>What we collect</h2>
+    <p>Only what you send through our three forms:</p>
+    <ul>
+      <li><a href={url('join/')}>Join us</a>: your name, UCF email, year and Science Olympiad experience. Your major, interests and notes are up to you.</li>
+      <li><a href={url('request-volunteers/')}>Request volunteers</a>: your name, email and role, plus details about your tournament.</li>
+      <li><a href={url('workshops/')}>Request a workshop</a>: your name, email, role, school or team and city, plus what you'd like the workshop to cover.</li>
+    </ul>
+    <p>Please don't put information about individual students, such as names or grades, into a request form. We don't need it.</p>
+
+    <h2>How it gets to us</h2>
+    <p>When you press send, your answers go through <a href="https://web3forms.com/privacy" rel="noopener">Web3Forms</a>, a form-delivery service, to the chapter's email account ({site.email}). Only chapter officers can read that inbox.</p>
+    <p>The site itself is hosted on <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">GitHub Pages</a>. Like any web host, GitHub may log basic technical details such as your IP address to keep the service secure. We can't see those logs and don't use them. Fonts and scripts are served from our own site, not from third parties.</p>
+
+    <h2>How we use it</h2>
+    <p>To answer you, tell new members about meetings, and match volunteers with tournaments and workshops. That's all. We don't add you to marketing lists and we don't sell, rent or trade your information.</p>
+
+    <h2>How long we keep it</h2>
+    <p>Only as long as we need it to stay in touch about chapter activities. Ask us at any time and we'll delete your form submissions and stop contacting you.</p>
+
+    <h2>Your choices</h2>
+    <p>You can ask to see, correct or delete what you've sent us, or to stop hearing from us. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we'll respond within 30 days.</p>
+
+    <h2>Children</h2>
+    <p>This site is meant for UCF students, coaches, teachers and tournament directors. It isn't directed to children under 13, and we don't knowingly collect their information. If you think a child has sent us information, email us and we'll delete it.</p>
+
+    <h2>Changes</h2>
+    <p>If we change this policy, we'll update the date at the top of this page.</p>
+  </Prose>
+</Base>

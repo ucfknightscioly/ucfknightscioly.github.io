@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Prose from '../components/Prose.astro';
+import { site, url } from '../site';
+const updated = 'December 17, 2026';
+---
+<Base title="Terms of use" description="The terms for using the Knights Science Olympiad website, plus trademark and accessibility notes.">
+  <PageHero eyebrow="Terms of use" title="The fine print, kept short." lede={`Last updated ${updated}.`} />
+  <Prose>
+    <p>By using this website you agree to these terms. If you don't agree, please don't use the site.</p>
+
+    <h2>Who we are</h2>
+    <p>The {site.fullName} is a registered student organization at the {site.school} in Orlando, Florida, and an alumni chapter of Science Olympiad. Student volunteers run this site. It isn't an official UCF website and doesn't speak for UCF or Science Olympiad, Inc. Contact: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>No fees, no sales</h2>
+    <p>We don't sell anything or take payments on this site. Joining the chapter and requesting volunteers or workshops are free requests, not contracts. Sending a request doesn't guarantee we can fill it. We'll tell you what we can do.</p>
+
+    <h2>Information on this site</h2>
+    <p>We try to keep everything accurate, but the site is provided "as is" without warranties of any kind. Event lists and descriptions are for general information only. Always check official rules and dates with Science Olympiad, Inc. and your tournament director. To the extent the law allows, the chapter and its members aren't liable for any loss that comes from using this site or relying on its content.</p>
+
+    <h2>Trademarks and content</h2>
+    <ul>
+      <li>"Science Olympiad" and the Science Olympiad logo are trademarks of Science Olympiad, Inc. We use them under Science Olympiad's published guidelines for teams and chapters. This doesn't mean Science Olympiad endorses this website.</li>
+      <li>"UCF" and "University of Central Florida" are used only to name the university where we're registered.</li>
+      <li>The site's own text and design belong to the chapter. You're welcome to link to or share any page.</li>
+      <li>Fonts (Inter and Archivo) are used under the SIL Open Font License. Animation uses GSAP under its standard license.</li>
+    </ul>
+
+    <h2>Links to other sites</h2>
+    <p>We link to sites we don't control, such as Science Olympiad and Instagram. We're not responsible for their content or privacy practices.</p>
+
+    <h2>Using the forms</h2>
+    <p>Please send only accurate information about yourself, and don't use the forms for spam or anything unlawful. How we handle what you send is covered in our <a href={url('privacy/')}>privacy policy</a>.</p>
+
+    <h2 id="accessibility">Accessibility</h2>
+    <p>We want everyone to be able to use this site. We aim to meet WCAG 2.1 level AA: readable color contrast, text alternatives for images, labeled form fields, full keyboard support, and reduced animation for people who turn on "reduce motion" on their device. If something doesn't work for you, email <a href={`mailto:${site.email}`}>{site.email}</a> and we'll fix it or get you the information another way.</p>
+
+    <h2>Governing law</h2>
+    <p>These terms are governed by the laws of the State of Florida and the United States.</p>
+
+    <h2>Changes</h2>
+    <p>We may update these terms. The date at the top shows when they last changed.</p>
+  </Prose>
+</Base>

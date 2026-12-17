@@ -31,7 +31,7 @@ export function url(path = '') {
 
 export const joinHref = () => site.joinUrl || url('join/');
 export const volunteerHref = () => site.volunteerFormUrl || url('request-volunteers/');
-export const formAction = () => `https://formsubmit.co/${site.email}`;
+export const formAction = () => 'https://api.web3forms.com/submit';
 
 /** Upcoming dates for the Events page. Empty = the "Coming up" section is hidden.
  *  Example: { date: '2027-03-06', title: 'UCF Invitational' } */
