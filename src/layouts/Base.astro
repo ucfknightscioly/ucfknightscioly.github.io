@@ -75,6 +75,16 @@ const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at
         });
       }
 
+      // Safety net: if the browser isn't running animation frames (some in-app or power-saving browsers),
+      // drop the animations so nothing stays invisible.
+      setTimeout(() => {
+        if (gsap.ticker.frame < 5) {
+          ScrollTrigger.getAll().forEach((t) => t.kill());
+          gsap.globalTimeline.clear();
+          gsap.set('[data-hero] > *, [data-reveal], [data-stagger] > *, [data-slab], [data-giant]', { clearProps: 'all' });
+        }
+      }, 1500);
+
       // Past event dates hide themselves so the page never advertises a date that has gone by.
       const today = new Date().toISOString().slice(0, 10);
       document.querySelectorAll<HTMLElement>('[data-date]').forEach((el) => {

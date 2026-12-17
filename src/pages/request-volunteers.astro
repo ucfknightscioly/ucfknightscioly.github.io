@@ -11,7 +11,7 @@ const opt = 'font-normal text-ink/70';
 const thanks = new URL(url('request-volunteers/?sent=1'), Astro.site).href;
 
 const roles = ['Tournament director', 'Coach', 'Event supervisor', 'Other'];
-const levels = ['Invitational', 'Regional', 'State', 'National', 'Team practice'];
+const levels = ['Invitational', 'Regional', 'State', 'National'];
 const divisions = [
   { v: 'B', t: 'Division B (middle school)' },
   { v: 'C', t: 'Division C (high school)' },
@@ -29,7 +29,7 @@ const sizes = ['1 to 2', '3 to 5', '6 to 10', 'More than 10', 'Not sure yet'];
       <p class="mt-3 text-lg">Our Volunteer Coordinator will email you soon to confirm who can help. Questions in the meantime? <a href={`mailto:${site.email}`} class="font-semibold">{site.email}</a></p>
     </div>
 
-    <form data-formsubmit action={formAction()} method="POST" class="flex flex-col gap-14">
+    <form data-formsubmit data-key={site.web3formsKey || undefined} action={formAction()} method="POST" class="flex flex-col gap-14">
       <input type="hidden" name="_subject" value="Volunteer request: Knights Science Olympiad" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_next" value={thanks} />

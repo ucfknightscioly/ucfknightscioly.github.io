@@ -21,7 +21,7 @@ const experience = ['I competed in middle or high school', 'I coached or volunte
       <p class="mt-3 text-lg">We'll email your UCF address about the next meeting. In the meantime, follow <a href={instagramUrl} rel="noopener" class="font-semibold">@{site.instagramHandle}</a>.</p>
     </div>
 
-    <form data-formsubmit action={action} method="POST" class="flex flex-col gap-6" data-reveal>
+    <form data-formsubmit data-key={site.web3formsKey || undefined} action={action} method="POST" class="flex flex-col gap-6" data-reveal>
       <input type="hidden" name="_subject" value="New interest form: Knights Science Olympiad" />
       <input type="hidden" name="_template" value="table" />
       <input type="hidden" name="_next" value={thanks} />

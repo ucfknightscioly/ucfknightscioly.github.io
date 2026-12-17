@@ -13,6 +13,8 @@ export const site = {
   volunteerFormUrl: '',
   /** Chapter email (a shared chapter address, not a personal one). Interest-form submissions go here. */
   email: 'ucfknightscioly@gmail.com',
+  /** Web3Forms access key for the chapter email (free at web3forms.com). Public by design. */
+  web3formsKey: '',
   instagramHandle: 'knightsscioly',
   /** Student-run disclaimer. Confirm wording with UCF OSI (osi@ucf.edu). */
   disclaimer:
