@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site, url } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Home draws its own gold hero around the nav. */
+  bareNav?: boolean;
+}
+const {
+  title,
+  description = 'UCF students who mentor middle and high school Science Olympiad teams, write tests and run events at tournaments across Florida. Open to every UCF student.',
+  bareNav = false,
+} = Astro.props;
+const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at UCF`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#F5B700" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+  </head>
+  <body>
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-ink focus:text-gold focus:px-4 focus:py-2">Skip to content</a>
+    {!bareNav && <header class="bg-gold"><Nav /></header>}
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import { gsap } from 'gsap';
+      import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (!reduce.matches) {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero: headline and copy rise in once on load.
+        gsap.from('[data-hero] > *', { y: 28, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 });
+        gsap.from('[data-slab]', { xPercent: -12, rotate: -6, opacity: 0, duration: 0.9, ease: 'power3.out', delay: 0.2 });
+        gsap.from('[data-giant]', { yPercent: 30, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.25 });
+
+        // Sections fade up 24px as they enter; groups stagger 80ms.
+        gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
+          gsap.from(el, {
+            y: 24, opacity: 0, duration: 0.5, ease: 'power2.out',
+            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+          });
+        });
+        gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((group) => {
+          gsap.from(group.children, {
+            y: 24, opacity: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08,
+            scrollTrigger: { trigger: group, start: 'top 88%', once: true },
+          });
+        });
+      }
+
+      // Past event dates hide themselves so the page never advertises a date that has gone by.
+      const today = new Date().toISOString().slice(0, 10);
+      document.querySelectorAll<HTMLElement>('[data-date]').forEach((el) => {
+        if ((el.dataset.date ?? '') < today) el.hidden = true;
+      });
+    </script>
+  </body>
+</html>

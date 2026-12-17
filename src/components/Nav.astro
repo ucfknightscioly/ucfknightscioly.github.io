@@ -1,0 +1,21 @@
+---
+import { url, joinHref } from '../site';
+const path = Astro.url.pathname;
+const links = [
+  { href: url('about/'), label: 'About' },
+  { href: url('get-involved/'), label: 'Get Involved' },
+  { href: url('events/'), label: 'Events' },
+];
+---
+<nav aria-label="Main" class="relative z-10 mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-6 py-5">
+  <a href={url()} class="flex flex-col leading-tight no-underline">
+    <span class="font-display text-xl font-extrabold tracking-tight">Knights Science Olympiad</span>
+    <span class="text-[13px] font-semibold">Alumni Chapter at UCF</span>
+  </a>
+  <div class="flex flex-wrap items-center gap-x-7 gap-y-3 text-base font-semibold">
+    {links.map((l) => (
+      <a href={l.href} class="no-underline hover:underline underline-offset-4" aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a>
+    ))}
+    <a class="btn border-2 border-ink bg-ink px-[22px] py-3 text-gold no-underline" href={joinHref()}>Join us</a>
+  </div>
+</nav>
