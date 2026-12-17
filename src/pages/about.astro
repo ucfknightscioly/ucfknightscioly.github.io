@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site, url } from '../site';
+import { site, url, officers, instagramUrl } from '../site';
 const display = 'font-display font-extrabold';
 const goals = [
   ['Mentor', 'Coach middle and high school Science Olympiad teams.'],
@@ -10,7 +10,7 @@ const goals = [
   ['Belong', 'Build a community of UCF students who like science, teamwork and problem solving.'],
 ];
 ---
-<Base title="About Us"description="Who the Knights Science Olympiad Alumni Chapter at UCF are and what we do.">
+<Base title="About Us" description="Who the Knights Science Olympiad Alumni Chapter at UCF are and what we do.">
   <PageHero eyebrow={`About us · Est. ${site.founded}`} title="A home for Science Olympiad at UCF." lede="We're a registered student organization at the University of Central Florida, recognized by Science Olympiad national as an alumni chapter in December 2026." />
 
   <section class="mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-start gap-12 px-6 py-24" data-reveal>
@@ -27,7 +27,7 @@ const goals = [
 
   <section class="bg-ink text-paper">
     <div class="mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-12 px-6 py-24" data-reveal>
-      <h2 class={`${display} text-[clamp(40px,5vw,72px)] leading-[.92] tracking-[-.04em]`}>The “alumni” part is <span class="bg-gold px-[.12em] text-ink [box-decoration-break:clone]">optional.</span></h2>
+      <h2 class={`${display} text-[clamp(40px,5vw,72px)] leading-[.92] tracking-[-.04em]`}>The “alumni” part is <span class="text-gold">optional.</span></h2>
       <div class="flex flex-col gap-5 text-xl leading-[1.55]">
         <p>Any UCF student can join. You don't need to have competed in Science Olympiad. Former competitors bring the know-how; everyone else brings fresh eyes, and we'll train you before your first tournament.</p>
         <a class="self-start font-bold text-gold" href={url('get-involved/')}>See how you can help →</a>
@@ -35,8 +35,36 @@ const goals = [
     </div>
   </section>
 
-  <section class="mx-auto max-w-[1320px] px-6 py-24" data-reveal>
-    <h2 class={`${display} text-[clamp(36px,4vw,56px)] tracking-[-.03em]`}>Officers</h2>
-    <p class="mt-4 text-lg"><span class="ph">[OFFICER NAMES AND PHOTOS COMING SOON]</span></p>
+  <section class="mx-auto max-w-[1320px] px-6 py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[.14em]">The founding board</p>
+        <h2 class={`${display} text-[clamp(40px,5vw,72px)] leading-[.92] tracking-[-.04em]`}>Meet the Knights in charge</h2>
+      </div>
+      {officers.some((o) => !o.name) && <p class="max-w-[380px] text-lg">Our first officers are being announced soon. Follow <a href={instagramUrl} rel="noopener" class="font-semibold">@{site.instagramHandle}</a> for the reveal.</p>}
+    </div>
+    <ul class="mt-12 grid grid-cols-[repeat(auto-fill,minmax(min(230px,100%),1fr))] gap-5" data-stagger>
+      {officers.map((o, i) => (
+        <li class="group relative flex flex-col overflow-hidden border-2 border-ink bg-paper transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-[6px_6px_0_#16161A]">
+          <div class="relative aspect-[4/5] overflow-hidden bg-gold">
+            {o.photo
+              ? <img src={url(o.photo)} alt={o.name} loading="lazy" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+              : <>
+                  <svg aria-hidden="true" viewBox="0 0 100 125" class="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMax meet">
+                    <circle cx="50" cy="48" r="20" fill="#16161A" />
+                    <path d="M12 125c0-26 17-42 38-42s38 16 38 42z" fill="#16161A" />
+                  </svg>
+                  <span aria-hidden="true" class={`${display} absolute top-3 left-4 text-5xl leading-none text-transparent [-webkit-text-stroke:2px_#16161A]`}>{String(i + 1).padStart(2, '0')}</span>
+                  {!o.name && <span class="absolute right-3 bottom-3 -rotate-6 bg-ink px-3 py-1 text-xs font-bold uppercase tracking-[.14em] text-gold">Reveal soon</span>}
+                </>}
+          </div>
+          <div class="flex flex-1 flex-col gap-1 border-t-2 border-ink p-5">
+            <p class="text-xs font-bold uppercase tracking-[.14em]">{o.role}</p>
+            <h3 class={`${display} text-2xl leading-tight tracking-[-.02em]`}>{o.name || 'Your name here?'}</h3>
+            <p class="text-base leading-[1.5]">{o.major ? `${o.major} · ` : ''}{o.blurb}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>

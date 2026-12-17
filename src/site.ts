@@ -42,6 +42,15 @@ export const events = [
   { date: '2027-02-27', title: 'Invitational Madness' },
 ];
 
+/** Officers for the About Us page. Fill in name (and photo, a file in public/officers/) to reveal a card. */
+export const officers: { role: string; blurb: string; name: string; major?: string; photo?: string }[] = [
+  { role: 'President', blurb: 'Leads the chapter and signs off on everything we publish.', name: '' },
+  { role: 'Secretary', blurb: 'Keeps the records, the minutes and the chapter on schedule.', name: '' },
+  { role: 'Volunteer Coordinator', blurb: 'Matches members with tournaments, coaches and workshops.', name: '' },
+  { role: 'Event Supervisor Lead', blurb: 'Trains new supervisors and runs event rooms on tournament day.', name: '' },
+  { role: 'Social Media Chair', blurb: 'Runs @knightsscioly and the chapter accounts.', name: '' },
+];
+
 export const latest = {
   date: '2026-12-08',
   label: 'Dec 8, 2026',

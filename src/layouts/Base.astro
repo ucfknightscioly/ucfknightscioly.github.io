@@ -42,8 +42,18 @@ const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at
       import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-      if (!reduce.matches) {
-        gsap.registerPlugin(ScrollTrigger);
+      gsap.registerPlugin(ScrollTrigger);
+      // Phones resize the viewport as the address bar hides; don't let that re-trigger or skip reveals.
+      ScrollTrigger.config({ ignoreMobileResize: true });
+
+      if (reduce.matches) {
+        // Reduced-motion phones (iPhone "Reduce Motion", Android "Remove animations", battery saver)
+        // still get gentle fade-ins, just without anything sliding or spinning.
+        gsap.from('[data-hero] > *', { opacity: 0, duration: 0.6, stagger: 0.08 });
+        gsap.utils.toArray<HTMLElement>('[data-reveal], [data-stagger] > *').forEach((el) => {
+          gsap.from(el, { opacity: 0, duration: 0.6, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
+        });
+      } else {
 
         // Hero: headline and copy rise in once on load.
         gsap.from('[data-hero] > *', { y: 28, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.1 });
@@ -54,13 +64,13 @@ const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at
         gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
           gsap.from(el, {
             y: 24, opacity: 0, duration: 0.5, ease: 'power2.out',
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+            scrollTrigger: { trigger: el, start: 'top 92%', once: true },
           });
         });
         gsap.utils.toArray<HTMLElement>('[data-stagger]').forEach((group) => {
           gsap.from(group.children, {
             y: 24, opacity: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08,
-            scrollTrigger: { trigger: group, start: 'top 88%', once: true },
+            scrollTrigger: { trigger: group, start: 'top 92%', once: true },
           });
         });
       }

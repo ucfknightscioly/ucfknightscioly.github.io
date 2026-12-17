@@ -62,7 +62,7 @@ const ways = [
 
   <!-- ABOUT -->
   <section id="about" class="mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] items-start gap-12 px-6 py-24" data-reveal>
-    <h2 class={`${display} text-[clamp(48px,6vw,92px)] leading-[.92] tracking-[-.04em]`}>The “alumni” part is <span class="bg-gold px-[.12em] [box-decoration-break:clone]">optional.</span></h2>
+    <h2 class={`${display} text-[clamp(48px,6vw,92px)] leading-[.92] tracking-[-.04em]`}>The “alumni” part is <span class="outline-num">optional.</span></h2>
     <div class="flex flex-col gap-5 pt-3 text-xl leading-[1.55]">
       <p class="font-semibold">Any UCF student can join. No Science Olympiad experience needed.</p>
       <p>If you like science, teamwork and solving problems, you'll fit right in. Former competitors bring the know-how. Everyone else brings fresh eyes. We'll show you the ropes before your first tournament.</p>
@@ -124,9 +124,12 @@ const ways = [
       <div class="mx-auto flex max-w-[1320px] -rotate-2 flex-wrap items-center justify-between gap-8 px-6" data-reveal>
         <div class="flex flex-[1_1_520px] flex-col gap-3">
           <h2 class={`${display} text-[clamp(32px,3.6vw,48px)] leading-none tracking-[-.03em]`}>Running a tournament or coaching a team?</h2>
-          <p class="text-lg leading-normal font-medium">Tell us what you need: event supervisors, test writers or mentors. We'll match you with Knights who can help.</p>
+          <p class="text-lg leading-normal font-medium">Tell us what you need: event supervisors, test writers or mentors. Or have us run a workshop for your team on build events, leadership and more.</p>
         </div>
-        <a class="btn border-2 border-ink bg-gold px-[30px] py-4 text-lg font-bold no-underline" href={volunteerHref()}>Request volunteers</a>
+        <div class="flex flex-wrap gap-3">
+          <a class="btn border-2 border-ink bg-ink px-[30px] py-4 text-lg font-bold text-gold no-underline" href={volunteerHref()}>Request volunteers</a>
+          <a class="btn border-2 border-ink bg-gold px-[30px] py-4 text-lg font-bold no-underline" href={url('workshops/')}>Request a workshop</a>
+        </div>
       </div>
     </div>
   </section>
