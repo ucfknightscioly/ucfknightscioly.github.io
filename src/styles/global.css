@@ -12,11 +12,17 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  ::selection { background: var(--color-gold); color: var(--color-ink); }
+  input, textarea, select { caret-color: var(--color-ink); }
   body { @apply bg-paper text-ink font-sans antialiased; overflow-x: clip; }
   a { color: inherit; }
   :focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
   .bg-ink :focus-visible { outline-color: var(--color-gold); }
+  /* Balanced headline breaks, no lonely last words, quotes that hang outside the text edge. */
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
+  html { hanging-punctuation: first; }
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -24,7 +30,7 @@
 .spin { animation: spin 22s linear infinite; transform-origin: 50% 50%; }
 .track { animation: marquee 28s linear infinite; }
 
-.btn { position: relative; display: inline-block; transition: transform .2s ease, box-shadow .2s ease; }
+.btn { position: relative; display: inline-block; white-space: nowrap; transition: transform .2s ease, box-shadow .2s ease; }
 /* Keep the click target steady while the button lifts on hover. */
 .btn::before { content: ''; position: absolute; inset: -6px; }
 /* A whole card or row is the link: stretch its one link over the card. */
@@ -34,9 +40,11 @@
 .pick { position: relative; cursor: pointer; user-select: none; border: 2px solid var(--color-ink); padding: .6rem 1rem; font-weight: 600; transition: background-color .15s ease, color .15s ease; }
 .pick:hover { background: var(--color-placeholder); }
 .pick:has(:checked) { background: var(--color-ink); color: var(--color-gold); }
-.pick:has(:focus-visible) { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+.pick:has(:focus-visible) { outline: 3px solid var(--color-ink); outline-offset: 2px; }
 .pick input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .btn:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--color-ink); }
+.btn:disabled { cursor: not-allowed; opacity: .6; transform: none; box-shadow: none; }
+.btn:active { transform: translate(0, 0); box-shadow: 2px 2px 0 var(--color-ink); }
 .btn-on-ink:hover { box-shadow: 6px 6px 0 var(--color-gold); }
 .row { transition: background-color .25s ease; }
 .row:hover { background: var(--color-gold); }
@@ -50,4 +58,6 @@
   .spin, .track { animation: none; }
   .btn, .row, .chip { transition: none; }
   .btn:hover { transform: none; }
+  /* Hover lifts and arrow nudges still change state, just without movement. */
+  *, *::before, *::after { transition-duration: .01ms !important; }
 }
