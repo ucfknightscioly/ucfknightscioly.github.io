@@ -12,14 +12,14 @@ const filters = [
   { v: 'C', t: 'Division C · high school' },
 ];
 ---
-<Base title="Events" description={`Upcoming dates and the ${season} Science Olympiad events our members mentor, write tests for and supervise.`}>
-  <PageHero eyebrow="Events" title="The events, and when they happen." lede={`Upcoming dates first, then all ${total} events in the ${season} Science Olympiad season. Our members mentor, write tests for and supervise every one of them.`} />
+<Base title="Events" description={`The ${season} Science Olympiad events our members mentor, write tests for and supervise.`}>
+  <PageHero eyebrow={`Events · ${season}`} title="Every event, one place." lede={`All ${total} events in the ${season} Science Olympiad season. Our members mentor, write tests for and supervise every one of them. Chapter tournaments will show up here once they're registered with national.`} />
 
-  <!-- UPCOMING -->
-  <section class="mx-auto max-w-[1320px] px-6 pt-20">
+  <!-- UPCOMING (shows only when site.ts has dates) -->
+  {events.length > 0 && <section class="mx-auto max-w-[1320px] px-6 pt-20">
     <div class="flex flex-wrap items-end justify-between gap-4" data-reveal>
       <h2 class={`${display} text-[clamp(36px,4vw,56px)] tracking-[-.03em]`}>Coming up</h2>
-      <p class="max-w-[480px] text-lg">Science Olympiad national's Invitational Madness, Saturdays on <a href={instagramUrl} rel="noopener" class="font-semibold">Instagram</a>. Chapter tournaments appear here once they're registered with national.</p>
+      <p class="max-w-[480px] text-lg">Follow <a href={instagramUrl} rel="noopener" class="font-semibold">Instagram</a> for updates.</p>
     </div>
     <ul class="mt-8 grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-3" data-stagger>
       {events.map((e) => (
@@ -29,7 +29,7 @@ const filters = [
         </li>
       ))}
     </ul>
-  </section>
+  </section>}
 
   <!-- CATALOG -->
   <section class="mx-auto max-w-[1320px] px-6 py-24">

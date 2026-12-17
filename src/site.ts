@@ -33,16 +33,9 @@ export const joinHref = () => site.joinUrl || url('join/');
 export const volunteerHref = () => site.volunteerFormUrl || url('request-volunteers/');
 export const formAction = () => `https://formsubmit.co/${site.email}`;
 
-/** Science Olympiad national's Invitational Madness series (Saturdays on Instagram). */
-export const events = [
-  { date: '2027-01-16', title: 'Invitational Madness' },
-  { date: '2027-01-23', title: 'Invitational Madness' },
-  { date: '2027-01-30', title: 'Invitational Madness' },
-  { date: '2027-02-06', title: 'Invitational Madness' },
-  { date: '2027-02-13', title: 'Invitational Madness' },
-  { date: '2027-02-20', title: 'Invitational Madness' },
-  { date: '2027-02-27', title: 'Invitational Madness' },
-];
+/** Upcoming dates for the Events page. Empty = the "Coming up" section is hidden.
+ *  Example: { date: '2027-03-06', title: 'UCF Invitational' } */
+export const events: { date: string; title: string }[] = [];
 
 /** Officers for the About Us page. Fill in name (and photo, a file in public/officers/) to reveal a card. */
 export const officers: { role: string; blurb: string; name: string; major?: string; photo?: string }[] = [

@@ -1,14 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
-import { site, url, joinHref, volunteerHref, events, latest } from '../site';
+import { site, url, volunteerHref, latest } from '../site';
+import { catalog, season } from '../events-catalog';
+const eventCount = catalog.reduce((n, c) => n + c.events.length, 0);
 
 const marquee = 'MENTOR TEAMS ✦ WRITE TESTS ✦ SUPERVISE EVENTS ✦ HOST AT UCF ✦ MENTOR TEAMS ✦ WRITE TESTS ✦ SUPERVISE EVENTS ✦ HOST AT UCF ✦';
 const display = 'font-display font-extrabold';
-const fmt = (d: string) => {
-  const dt = new Date(d + 'T12:00:00');
-  return { mon: dt.toLocaleString('en-US', { month: 'short' }).toUpperCase(), day: dt.getDate() };
-};
 const ways = [
   { n: '01', id: 'mentor', title: 'Mentor a team', body: 'Coach a middle or high school team in an event you know, or one you want to learn. Help them study, build and practice before competition day.', icon: 'network' },
   { n: '02', id: 'tests', title: 'Write tests. Run events.', body: 'Turn your coursework into a test that challenges top competitors, or supervise an event room at invitational, regional, state and national tournaments, in Florida and beyond.', icon: 'flask' },
@@ -97,23 +95,20 @@ const ways = [
     <svg aria-hidden="true" viewBox="0 0 400 400" class="absolute -bottom-40 -left-[140px] h-[480px] w-[480px] opacity-25" fill="none" stroke="#F5B700" stroke-width="1"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/><path d="M10 200h380M200 10v380"/></svg>
     <div class="relative mx-auto grid max-w-[1320px] grid-cols-[repeat(auto-fit,minmax(min(320px,100%),1fr))] gap-12 px-6 py-24">
       <div class="flex flex-col gap-4" data-reveal>
-        <p class="text-sm font-bold uppercase tracking-[.14em] text-gold">Coming up</p>
-        <h2 class={`${display} text-[clamp(48px,6vw,88px)] leading-[.92] tracking-[-.04em]`}>Invitational Madness</h2>
-        <p class="max-w-[460px] text-lg leading-[1.55]">Science Olympiad national's series, Saturdays on Instagram. Our own tournaments land here once they're confirmed and registered with national.</p>
-        <a href={url('events/')} class="text-[17px] font-bold text-gold">See all events →</a>
+        <p class="text-sm font-bold uppercase tracking-[.14em] text-gold">{season} season</p>
+        <h2 class={`${display} text-[clamp(48px,6vw,88px)] leading-[.92] tracking-[-.04em]`}>{eventCount} events. <span class="text-gold">One team.</span></h2>
+        <p class="max-w-[460px] text-lg leading-[1.55]">From Anatomy to Wright Stuff, our members mentor, write tests for and supervise events across every category in Science Olympiad.</p>
+        <a href={url('events/')} class="text-[17px] font-bold text-gold">See every event →</a>
       </div>
-      <ul class="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] content-center gap-3" data-stagger>
-        {events.map((e) => {
-          const f = fmt(e.date);
-          return (
-            <li class="chip border-2 border-gold px-4 py-[18px]" data-date={e.date}>
-              <time datetime={e.date}>
-                <span class="block text-[13px] font-semibold tracking-[.1em]">{f.mon}</span>
-                <span class={`${display} text-[44px] leading-none`}>{f.day}</span>
-              </time>
-            </li>
-          );
-        })}
+      <ul class="flex flex-col content-center" data-stagger>
+        {catalog.map((c) => (
+          <li>
+            <a href={url('events/')} class="group flex items-baseline justify-between gap-4 border-b border-gold/40 py-4 no-underline">
+              <span class={`${display} text-[clamp(20px,2vw,28px)] tracking-[-.02em] transition-colors group-hover:text-gold`}>{c.category}</span>
+              <span class="text-sm font-bold text-gold">{c.events.length}</span>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   </section>

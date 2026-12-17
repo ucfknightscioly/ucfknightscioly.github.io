@@ -3,9 +3,9 @@ interface Props { eyebrow: string; title: string; lede: string }
 const { eyebrow, title, lede } = Astro.props;
 ---
 <section class="relative overflow-hidden bg-gold">
-  <div data-hero class="relative z-[1] mx-auto flex max-w-[1320px] flex-col gap-5 px-6 pt-10 pb-20">
+  <div data-hero class="relative z-[1] mx-auto flex max-w-[1320px] flex-col gap-6 px-6 pt-10 pb-20">
     <p class="text-sm font-bold uppercase tracking-[.14em]">{eyebrow}</p>
-    <h1 class="font-display max-w-[900px] text-[clamp(44px,6vw,88px)] font-extrabold leading-[.95] tracking-[-.04em]">{title}</h1>
+    <h1 class="font-display max-w-[760px] text-[clamp(42px,5.4vw,72px)] font-extrabold leading-[.98] tracking-[-.03em]">{title}</h1>
     <p class="max-w-[620px] text-xl leading-normal font-medium">{lede}</p>
     <slot />
   </div>
