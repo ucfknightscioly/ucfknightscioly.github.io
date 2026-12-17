@@ -25,9 +25,6 @@
   html { hanging-punctuation: first; }
 }
 
-/* Pre-paint hide for animated content; see Base.astro. */
-.anim [data-hero] > *, .anim [data-slab], .anim [data-giant], .anim [data-reveal], .anim [data-stagger] > * { opacity: 0; }
-
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes marquee { to { transform: translateX(-50%); } }
 .spin { animation: spin 22s linear infinite; transform-origin: 50% 50%; }

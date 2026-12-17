@@ -3,9 +3,6 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site, url } from '../site';
-// Preload the two Latin font files so headings don't render in a fallback face and then jump.
-import archivoUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
-import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -42,10 +39,6 @@ const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#F5B700" />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
-    <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
-    <!-- Hide animated content before first paint so it never flashes in and then re-animates. Removed by the animation script, or after 3s no matter what. -->
-    <script is:inline>document.documentElement.classList.add('anim');setTimeout(function(){document.documentElement.classList.remove('anim')},3000);</script>
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
   </head>
   <body>
@@ -65,20 +58,6 @@ const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at
       // Phones resize the viewport as the address bar hides; don't let that re-trigger or skip reveals.
       ScrollTrigger.config({ ignoreMobileResize: true });
 
-      // Stop any animation on these elements and put them in their final, visible state.
-      const show = (sel: string) => document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
-        gsap.killTweensOf(el);
-        el.style.removeProperty('opacity');
-        el.style.removeProperty('transform');
-        el.style.removeProperty('translate');
-        el.style.removeProperty('rotate');
-        el.style.removeProperty('scale');
-      });
-      const ready = () => document.documentElement.classList.remove('anim');
-      // Start once fonts are in (or after 800ms), so the headline animates once in its real face.
-      Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]).then(start);
-
-      function start() {
       if (reduce.matches) {
         // Reduced-motion phones (iPhone "Reduce Motion", Android "Remove animations", battery saver)
         // still get gentle fade-ins, just without anything sliding or spinning.
@@ -108,21 +87,15 @@ const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at
         });
       }
 
-      // from() tweens have already set their start state, so the pre-paint hide can lift now.
-      ready();
-
-      // Safety net: some browsers pause animation frames (power saving, in-app browsers, background tabs).
-      // If nothing ticked, drop every animation; either way, make sure the top of the page has finished.
+      // Safety net: if the browser isn't running animation frames (some in-app or power-saving browsers),
+      // drop the animations so nothing stays invisible.
       setTimeout(() => {
         if (gsap.ticker.frame < 5) {
           ScrollTrigger.getAll().forEach((t) => t.kill());
           gsap.globalTimeline.clear();
-          show('[data-hero] > *, [data-reveal], [data-stagger] > *, [data-slab], [data-giant]');
-        } else {
-          show('[data-hero] > *, [data-slab], [data-giant]');
+          gsap.set('[data-hero] > *, [data-reveal], [data-stagger] > *, [data-slab], [data-giant]', { clearProps: 'all' });
         }
-      }, 2500);
-      }
+      }, 1500);
 
       // Past event dates hide themselves so the page never advertises a date that has gone by.
       const today = new Date().toISOString().slice(0, 10);
