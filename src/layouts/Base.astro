@@ -3,6 +3,9 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site, url } from '../site';
+// Preload the two Latin font files so headings don't render in a fallback face and then jump.
+import archivoUrl from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 
 interface Props {
   title?: string;
@@ -39,6 +42,8 @@ const fullTitle = title ? `${title} · ${site.shortName}` : `${site.fullName} at
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#F5B700" />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preload" href={archivoUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
   </head>
   <body>
