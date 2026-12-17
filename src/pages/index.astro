@@ -40,8 +40,13 @@ const ways = [
   </section>
 
   <!-- MARQUEE SLAB -->
-  <div class="relative z-[3] -mt-10 h-[120px]">
-    <div data-slab class="absolute -left-[5%] -right-[5%] top-[30px] -rotate-3 overflow-hidden bg-ink py-[18px] text-gold">
+  <div class="relative -mt-10 h-[120px]">
+    <!-- Gold fill behind the tilted bar, same size and angle, so no paper shows between the gold and the bar.
+         It sits under the giant KNIGHTS (z-0 vs z-1); the bar sits over it (z-3). -->
+    <div aria-hidden="true" class="absolute -left-[5%] -right-[5%] top-[30px] z-0 -rotate-3 bg-gold py-[18px] before:absolute before:inset-x-0 before:bottom-1/2 before:h-[160px] before:bg-gold before:content-['']">
+      <div class={`invisible overflow-hidden whitespace-nowrap ${display} text-[clamp(24px,3vw,34px)] tracking-[.02em]`}>{marquee}</div>
+    </div>
+    <div data-slab class="absolute -left-[5%] -right-[5%] top-[30px] z-[3] -rotate-3 overflow-hidden bg-ink py-[18px] text-gold">
       <div class={`track flex w-max whitespace-nowrap ${display} text-[clamp(24px,3vw,34px)] tracking-[.02em]`}>
         <span class="pr-10">{marquee}</span>
         <span aria-hidden="true" class="pr-10">{marquee}</span>
