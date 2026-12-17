@@ -14,7 +14,7 @@ export const site = {
   /** Chapter email (a shared chapter address, not a personal one). Interest-form submissions go here. */
   email: 'ucfknightscioly@gmail.com',
   /** Web3Forms access key for the chapter email (free at web3forms.com). Public by design. */
-  web3formsKey: '',
+  web3formsKey: '86abe575-bd4c-47bb-bc3a-2e87d6c07bb9',
   instagramHandle: 'knightsscioly',
   /** Student-run disclaimer. Confirm wording with UCF OSI (osi@ucf.edu). */
   disclaimer:
