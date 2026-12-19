@@ -1,0 +1,38 @@
+---
+// Photos from the 2014 Science Olympiad National Tournament, hosted at UCF.
+// Credit requested by the photographer: "Bob Buckley for Science Olympiad".
+import { Image } from 'astro:assets';
+import confetti from '../assets/nt2014/confetti.jpg';
+import champions from '../assets/nt2014/champions.jpg';
+import arena from '../assets/nt2014/arena.jpg';
+import maglev from '../assets/nt2014/maglev.jpg';
+import hitt from '../assets/nt2014/hitt.jpg';
+
+const display = 'font-display font-extrabold';
+const credit = 'Bob Buckley for Science Olympiad';
+const photos = [
+  { src: confetti, alt: 'A packed arena of competitors in team shirts waving glow sticks as confetti falls', caption: 'Confetti over the closing ceremony crowd', cls: 'md:col-span-4', h: 'md:h-[460px]', pos: 'object-center', sizes: '(min-width: 768px) 66vw, 100vw' },
+  { src: champions, alt: 'A team in medals raising a trophy on stage beneath the 30th National Tournament banner', caption: 'Division C champions on stage', cls: 'md:col-span-2', h: 'md:h-[460px]', pos: 'object-[50%_70%]', sizes: '(min-width: 768px) 33vw, 100vw' },
+  { src: arena, alt: 'Stage lights sweeping over a full arena before the awards', caption: 'The awards stage lights up', cls: 'md:col-span-2', h: 'md:h-[300px]', pos: 'object-center', sizes: '(min-width: 768px) 33vw, 100vw' },
+  { src: maglev, alt: 'Two students holding a long Magnetic Levitation track outside Technology Commons', caption: 'A Magnetic Levitation build heads to competition', cls: 'md:col-span-2', h: 'md:h-[300px]', pos: 'object-[50%_45%]', sizes: '(min-width: 768px) 33vw, 100vw' },
+  { src: hitt, alt: 'UCF President Dr. John Hitt speaking at a podium in front of a starry screen bearing his name', caption: 'UCF President Dr. John Hitt addresses the tournament', cls: 'md:col-span-2', h: 'md:h-[300px]', pos: 'object-[65%_50%]', sizes: '(min-width: 768px) 33vw, 100vw' },
+];
+---
+<section id="nationals" aria-labelledby="nationals-title" class="border-t-2 border-ink">
+  <div class="mx-auto max-w-[1320px] px-6 py-20">
+    <div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5" data-reveal>
+      <h2 id="nationals-title" class={`${display} max-w-[760px] text-[clamp(40px,5vw,72px)] leading-[.95] tracking-[-.04em]`}>Nationals came to UCF.</h2>
+      <p class="max-w-[440px] text-lg leading-[1.55]">In May 2014, UCF hosted the 30th Science Olympiad National Tournament, with the country's top middle and high school teams competing on campus. We want to bring that energy back.</p>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-6" data-stagger>
+      {photos.map((p) => (
+        <figure class={`flex flex-col gap-2 ${p.cls}`}>
+          <Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes={p.sizes} format="webp" quality={78} loading="lazy" class={`aspect-[3/2] h-auto w-full border-2 border-ink object-cover md:aspect-auto ${p.h} ${p.pos}`} />
+          <figcaption class="text-sm leading-snug">{p.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <p class="mt-6 text-sm">Photos by {credit}.</p>
+  </div>
+</section>

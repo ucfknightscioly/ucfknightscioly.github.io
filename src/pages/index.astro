@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
+import Nationals2014 from '../components/Nationals2014.astro';
 import { site, url, volunteerHref, latest } from '../site';
 import { catalog, season } from '../events-catalog';
 const eventCount = catalog.reduce((n, c) => n + c.events.length, 0);
@@ -72,6 +73,9 @@ const ways = [
       <a href={url('about/')} class="text-[17px] font-bold">About the chapter →</a>
     </div>
   </section>
+
+  <!-- 2014 NATIONALS AT UCF -->
+  <Nationals2014 />
 
   <!-- THREE WAYS IN -->
   <section id="involved" class="border-t-2 border-ink">
